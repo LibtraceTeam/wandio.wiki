@@ -34,7 +34,27 @@ Arguments:
 Returns a pointer to the new libwandio writer instance which will be required to call any of the other writing API functions.
 
 ### void wandio_wdestroy(iow_t *iow);
+Destroys a libwandio writer instance, closing the file and freeing any memory associated with the writer structure.
+
+Arguments:
+ * `iow` -- the writer to be destroyed
+
+Note: this function will automatically ensure that any outstanding data to be written will be flushed, so you do not need to call `wandio_flush()` beforehand.
 
 ### int64_t wandio_wwrite(iow_t *iow, const void *buffer, int64_t len);
+Writes the contents of the provided buffer to a file using a libwandio writer instance. If the writer is configured to compress the output, the buffer contents will be compressed before being written.
+
+Arguments:
+ * `iow` -- the writer that is to perform the write
+ * `buffer` -- A pointer to a block of memory containing the data that is to be written
+ * `len` -- The amount of writable data in the buffer, in bytes.
+
+Returns the number of bytes from the provided buffer that were successfully consumed by the underlying write method. This should *almost* always match the value of the `len` argument, i.e. the function will block until all of the provided buffer contents are consumed. If an error occurs, -1 will be returned instead.
 
 ### int wandio_wflush(iow_t *iow);
+Flushes any output data that has been retained internally by the libwandio writer (or the libraries that it is depending on) to the output file.
+
+Arguments:
+ * `iow` -- the writer that needs to be flushed
+
+Returns the amount of data (in bytes) that was written to the file after the flush was completed (which may be zero, of course). If an error occurred, -1 is returned instead.
