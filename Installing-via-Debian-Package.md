@@ -8,8 +8,8 @@ Simply run the following commands to add the WAND repository to your sources lis
 
     sudo apt-get install -y curl apt-transport-https ssl-cert ca-certificates gnupg lsb-release
 
-    sudo echo "deb https://dl.bintray.com/wand/general $(lsb_release -sc) \
-        main" | tee -a /etc/apt/sources.list.d/wand.list
+    echo "deb https://dl.bintray.com/wand/general $(lsb_release -sc) \
+        main" | sudo tee -a /etc/apt/sources.list.d/wand.list
 
     sudo curl --silent "https://bintray.com/user/downloadSubjectPublicKey?username=wand" \
         | apt-key add -
