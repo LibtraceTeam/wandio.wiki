@@ -8,11 +8,7 @@ Simply run the following commands to add the WAND repository to your sources lis
 
     sudo apt-get install -y curl apt-transport-https ssl-cert ca-certificates gnupg lsb-release
 
-    echo "deb https://dl.bintray.com/wand/general $(lsb_release -sc) \
-        main" | sudo tee -a /etc/apt/sources.list.d/wand.list
-
-    curl --silent "https://bintray.com/user/downloadSubjectPublicKey?username=wand" \
-        | sudo apt-key add -
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.deb.sh' | sudo -E bash
 
     sudo apt-get update && sudo apt-get upgrade
 
