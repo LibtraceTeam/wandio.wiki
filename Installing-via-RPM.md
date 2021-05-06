@@ -9,55 +9,31 @@ First, install the EPEL package repositories for your distribution:
 
     sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
-Then, create a file in `/etc/yum.repos.d/bintray-wanduow-general-rpm.repo` and paste in the following:
-
-    #bintray-wand-general-rpm - packages by wand from Bintray
-    [bintray-wand-general-rpm]
-    name=bintray-wand-general-rpm
-    baseurl=https://dl.bintray.com/wand/general-rpm/centos/$releasever/$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
 
 Now you can install the libwandio packages:
 
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    
     sudo yum install libwandio1 libwandio1-devel wandio1-tools
 
-### Centos / RHEL 6 users
+### Centos / RHEL 8 users
 
 First, install the EPEL package repositories for your distribution:
 
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
-Then, create a file in `/etc/yum.repos.d/bintray-wanduow-general-rpm.repo` and paste in the following:
 
-    #bintray-wand-general-rpm - packages by wand from Bintray
-    [bintray-wand-general-rpm]
-    name=bintray-wand-general-rpm
-    baseurl=https://dl.bintray.com/wand/general-rpm/centos/$releasever/$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
 
 Now you can install the libwandio packages:
+
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
 
     sudo yum install libwandio1 libwandio1-devel wandio1-tools
 
 ### Fedora users
 
-Create a file in `/etc/yum.repos.d/bintray-wanduow-general-rpm.repo` and paste in the following:
+This is straightforward, just run the following:
 
-    #bintray-wand-general-rpm - packages by wand from Bintray
-    [bintray-wand-general-rpm]
-    name=bintray-wand-general-rpm
-    baseurl=https://dl.bintray.com/wand/general-rpm/fedora/$releasever/$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
-
-Now you can install the libwandio packages:
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
 
     sudo dnf install libwandio1 libwandio1-devel wandio1-tools
