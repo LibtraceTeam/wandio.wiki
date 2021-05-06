@@ -1,6 +1,5 @@
 Currently we build and support RPMs for the following distros:
- * Centos 6 and 7
- * RHEL 6 and 7
+ * Centos 7 and 8
  * Fedora N and N-1, where N is most recent stable release of Fedora
 
 ### Centos / RHEL 7 users
