@@ -45,4 +45,4 @@ This is straightforward, just run the following:
 
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
 
-    sudo dnf install libwandio1 libwandio1-devel wandio1-tools
+    sudo dnf install libwandio1 libwandio1-devel libwandio1-tools
