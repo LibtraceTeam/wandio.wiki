@@ -13,7 +13,7 @@ Now you can install the libwandio packages:
 
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
     
-    sudo yum install libwandio1 libwandio1-devel wandio1-tools
+    sudo yum install libwandio1 libwandio1-devel libwandio1-tools
 
 ### RHEL / AlmaLinux / RockyLinux 8 users
 
@@ -25,7 +25,7 @@ Now you can install the libwandio packages:
 
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
 
-    sudo yum install libwandio1 libwandio1-devel wandio1-tools
+    sudo yum install libwandio1 libwandio1-devel libwandio1-tools
 
 ### RHEL / AlmaLinux / RockyLinux 9 users
 
@@ -35,7 +35,7 @@ Now you can install the libwandio packages:
 
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
 
-    sudo yum install libwandio1 libwandio1-devel wandio1-tools
+    sudo yum install libwandio1 libwandio1-devel libwandio1-tools
 
 
 
