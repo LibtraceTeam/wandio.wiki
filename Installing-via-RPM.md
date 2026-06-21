@@ -16,7 +16,7 @@ Now you can install the libwandio packages:
     sudo rm /etc/yum.repos.d/wand-*.repo
 
     DISTRO_SUFFIX=$(rpm --eval '%{dist}' | tr -d '.')
-    
+
     cat << EOF > /tmp/packages-nz-libtrace.repo
     [libtrace]
     name=Libtrace Repository from packages.nz
