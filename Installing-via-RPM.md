@@ -19,6 +19,7 @@ Now you can install the libwandio packages:
     
     cat << EOF > /tmp/packages-nz-libtrace.repo
     [libtrace]
+    name=Libtrace Repository from packages.nz
     baseurl=https://libtrace.packages.nz/redhat/${DISTRO_SUFFIX}/x86_64/
     enabled=1
     gpgcheck=1
