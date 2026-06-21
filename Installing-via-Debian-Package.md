@@ -2,15 +2,20 @@ We now do our own packaging of libwandio for Debian and Ubuntu. Packages are bui
 
 We will always aim to provide libwandio packages for both current Debian and Ubuntu releases, as well as any LTS releases that have not yet reached EOL.
 
+As of June 2026, libwandio packages are now hosted at https://packages.nz -- previously they were hosted at Cloudsmith. While we will continue to publish new packages on Cloudsmith, we strongly recommend switching over to using the packages.nz repository where possible.
+
 ## How to install the libwandio packages
 
 Simply run the following commands to add the WAND repository to your sources list and install the libwandio packages:
 
     sudo apt-get install -y curl apt-transport-https ssl-cert ca-certificates gnupg lsb-release
 
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.deb.sh' | sudo -E bash
+    sudo rm -f /etc/apt/sources.list.d/wand-*.list         # only required if you're switching over from Cloudsmith, new users can skip this step
 
-    sudo apt-get update && sudo apt-get upgrade
+    DISTRO_CODENAME=$(lsb_release -sc)
+    curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://libtrace.packages.nz/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/libtrace-packages-nz.list
+    sudo apt update
 
     sudo apt-get install libwandio1-dev wandio1-tools
 
