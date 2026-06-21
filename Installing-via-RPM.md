@@ -17,13 +17,16 @@ Now you can install the libwandio packages:
 
     DISTRO_SUFFIX=$(rpm --eval '%{dist}' | tr -d '.')
     
-    sudo -E cat << EOF > /etc/yum.repos.d/packages-nz-libtrace.repo
+    cat << EOF > /tmp/packages-nz-libtrace.repo
+    [libtrace]
     baseurl=https://libtrace.packages.nz/redhat/${DISTRO_SUFFIX}/x86_64/
     enabled=1
     gpgcheck=1
     repo_gpgcheck=1
     gpgkey=https://packages.nz/repository-public-key.asc
     EOF
+
+    sudo cp /tmp/packages-nz-libtrace.repo /etc/yum.repos.d/
     
     sudo yum install libwandio1 libwandio1-devel libwandio1-tools
 
