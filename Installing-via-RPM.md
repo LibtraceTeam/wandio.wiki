@@ -1,48 +1,29 @@
 Currently we build and support RPMs for the following distros:
- * RHEL 7, 8 and (starting from wandio 4.2.4) 9
- * Fedora N and N-1, where N is most recent stable release of Fedora
+ * RHEL 8, 9 and (starting from wandio 4.2.6) 10
 
-### Centos / RHEL 7 users
+As of June 2026, the wandio packages are hosted at https://packages.nz -- prior to this, we used Cloudsmith to host packages. While we will continue to publish new packages to Cloudsmith, we strongly recommend that existing wandio users switch over to the packages.nz repository by following the instructions below.
 
-First, install the EPEL package repositories for your distribution:
+### Install Instructions
 
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+First, install the EPEL package repositories for your distribution (substitute `10` with your current RHEL major release version):
+
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
 
 
 Now you can install the libwandio packages:
 
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    # First remove any references to the old cloudsmith repositories
+    sudo rm /etc/yum.repos.d/wand-*.repo
+
+    DISTRO_SUFFIX=$(rpm --eval '%{dist}' | tr -d '.')
+    
+    sudo -E cat << EOF > /etc/yum.repos.d/packages-nz-libtrace.repo
+    baseurl=https://libtrace.packages.nz/redhat/${DISTRO_SUFFIX}/x86_64/
+    enabled=1
+    gpgcheck=1
+    repo_gpgcheck=1
+    gpgkey=https://packages.nz/repository-public-key.asc
+    EOF
     
     sudo yum install libwandio1 libwandio1-devel libwandio1-tools
 
-### RHEL / AlmaLinux / RockyLinux 8 users
-
-First, install the EPEL package repositories for your distribution:
-
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-
-Now you can install the libwandio packages:
-
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
-
-    sudo yum install libwandio1 libwandio1-devel libwandio1-tools
-
-### RHEL / AlmaLinux / RockyLinux 9 users
-
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
-
-Now you can install the libwandio packages:
-
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
-
-    sudo yum install libwandio1 libwandio1-devel libwandio1-tools
-
-
-
-### Fedora users
-
-This is straightforward, just run the following:
-
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
-
-    sudo dnf install libwandio1 libwandio1-devel libwandio1-tools
